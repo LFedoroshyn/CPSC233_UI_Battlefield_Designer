@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="rw.app.MainController">
+  <children>
+    <MenuBar VBox.vgrow="NEVER">
+      <menus>
+        <Menu mnemonicParsing="false" text="File">
+          <items>
+            <MenuItem mnemonicParsing="false" onAction="#loadFile" text="Load" />
+            <MenuItem mnemonicParsing="false" onAction="#saveFile" text="Save" />
+                  <MenuItem mnemonicParsing="false" onAction="#saveAsFile" text="Save As..." />
+            <SeparatorMenuItem mnemonicParsing="false" />
+            <MenuItem mnemonicParsing="false" onAction="#quit" text="Quit" />
+          </items>
+        </Menu>
+        <Menu mnemonicParsing="false" text="Help">
+          <items>
+            <MenuItem mnemonicParsing="false" onAction="#aboutMe" text="About" />
+          </items>
+        </Menu>
+      </menus>
+    </MenuBar>
+      <SplitPane dividerPositions="0.6134301270417423" orientation="VERTICAL" prefHeight="553.0" prefWidth="900.0">
+        <items>
+            <SplitPane dividerPositions="0.49443207126948774" prefHeight="257.0" prefWidth="898.0">
+               <items>
+                  <AnchorPane prefHeight="551.0" prefWidth="427.0">
+                     <children>
+                        <Text fill="#464646" layoutX="14.0" layoutY="33.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Map Display">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                        <AnchorPane fx:id="mapPane" layoutX="29.0" layoutY="48.0" prefHeight="252.0" prefWidth="381.0" />
+                        <ChoiceBox fx:id="addingEntity" layoutX="277.0" layoutY="13.0" prefWidth="150.0" />
+                        <Text fill="#656565" layoutX="203.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Entity to add" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <Text fill="#464646" layoutX="14.0" layoutY="33.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Details">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                        <TextArea fx:id="details" layoutX="41.0" layoutY="50.0" prefHeight="252.0" prefWidth="363.0" />
+                     </children>
+                  </AnchorPane>
+               </items>
+            </SplitPane>
+            <AnchorPane prefHeight="242.0" prefWidth="898.0">
+               <children>
+                  <Text fill="#464646" layoutX="14.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit Map">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Text>
+                  <Text fill="#656565" layoutX="15.0" layoutY="62.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Battle Size">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Text>
+                  <Text fill="#656565" layoutX="244.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PredaCon">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Text>
+                  <Text fill="#656565" layoutX="536.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Maximal">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Text>
+                  <TextField fx:id="rows" layoutX="85.0" layoutY="73.0" prefHeight="25.0" prefWidth="58.0" />
+                  <TextField fx:id="columns" layoutX="85.0" layoutY="103.0" prefHeight="25.0" prefWidth="58.0" />
+                  <Text fill="#656565" layoutX="49.0" layoutY="90.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rows" />
+                  <Text fill="#656565" layoutX="30.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Columns" />
+                  <TextField fx:id="pSymbol" layoutX="320.0" layoutY="44.0" />
+                  <TextField fx:id="pName" layoutX="320.0" layoutY="73.0" />
+                  <TextField fx:id="mSymbol" layoutX="599.0" layoutY="44.0" />
+                  <TextField fx:id="mName" layoutX="599.0" layoutY="73.0" />
+                  <TextField fx:id="pHealth" layoutX="320.0" layoutY="103.0" />
+                  <TextField fx:id="mHealth" layoutX="599.0" layoutY="103.0" />
+                  <Button layoutX="31.0" layoutY="133.0" mnemonicParsing="false" onAction="#buildNewMap" text="Create New Battle" />
+                  <Text fill="#656565" layoutX="273.0" layoutY="60.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Symbol" />
+                  <Text fill="#656565" layoutX="280.0" layoutY="90.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name" />
+                  <Text fill="#656565" layoutX="278.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Health" />
+                  <ChoiceBox fx:id="pWeapon" layoutX="320.0" layoutY="133.0" prefWidth="150.0" />
+                  <TextField fx:id="mAttack" layoutX="599.0" layoutY="133.0" />
+                  <TextField fx:id="mArmour" layoutX="599.0" layoutY="163.0" />
+                  <Text fill="#656565" layoutX="553.0" layoutY="60.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Symbol" />
+                  <Text fill="#656565" layoutX="561.0" layoutY="90.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name" />
+                  <Text fill="#656565" layoutX="559.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Health" />
+                  <Text fill="#656565" layoutX="560.0" layoutY="150.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Attack" />
+                  <Text fill="#656565" layoutX="553.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Armour" />
+                  <Text fill="#656565" layoutX="268.0" layoutY="150.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Weapon" />
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+    <HBox id="HBox" alignment="CENTER_LEFT" prefHeight="0.0" prefWidth="900.0" spacing="5.0" VBox.vgrow="NEVER">
+      <children>
+        <Label fx:id="leftBox" maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Welcome" HBox.hgrow="ALWAYS">
+          <font>
+            <Font size="11.0" fx:id="x3" />
+          </font>
+          <textFill>
+            <Color red="0.625" green="0.625" blue="0.625" fx:id="x4" />
+          </textFill>
+        </Label>
+        <Pane prefHeight="-1.0" prefWidth="-1.0" HBox.hgrow="ALWAYS" />
+        <Label fx:id="rightBox" font="$x3" maxWidth="-1.0" text="create or load a battle" textFill="$x4" HBox.hgrow="NEVER" />
+      </children>
+      <padding>
+        <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+      </padding>
+    </HBox>
+  </children>
+</VBox>
